@@ -19,6 +19,8 @@ import android.net.Uri
 import android.os.Build
 import android.os.Build.VERSION.SDK_INT
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.provider.Settings
 import android.text.format.DateUtils
 import android.util.DisplayMetrics
@@ -458,7 +460,7 @@ fun Fragment.showLoading() {
 
 fun Fragment.hideLoading() {
 	Log.e(this.tag, this.javaClass.simpleName)
-	LoadingDialog.hide(childFragmentManager)
+	Handler(Looper.getMainLooper()).postDelayed({ LoadingDialog.hide(childFragmentManager) }, 50)
 }
 
 fun Fragment.showInfoBottomSheet(infoData: InfoDialogData) {

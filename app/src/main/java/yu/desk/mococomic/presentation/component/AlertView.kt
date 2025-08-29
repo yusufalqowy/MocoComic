@@ -72,7 +72,7 @@ class AlertView
 		private fun initView() {
 			binding.apply {
 				ivIcon.apply {
-					if (alertData.iconRes != 0) setImageDrawable(ContextCompat.getDrawable(context, alertData.iconRes))
+					if (alertData.iconRes != 0) setImageDrawable(ContextCompat.getDrawable(context, alertData.iconRes)) else setImageDrawable(null)
 					if (iconTint != 0) setColorFilter(iconTint)
 					if (imageSize > 0) {
 						updateLayoutParams {

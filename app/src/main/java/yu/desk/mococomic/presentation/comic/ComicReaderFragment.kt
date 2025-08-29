@@ -194,9 +194,7 @@ class ComicReaderFragment :
 				}
 			val startOffset = toolbar.layoutParams.height
 			swipeRefresh.setProgressViewOffset(true, startOffset, startOffset + swipeRefresh.progressViewEndOffset)
-			toolbar.title = viewModel.comic.title
-			toolbar.subtitle = viewModel.chapter.title
-			stateView.setToolbar(title = viewModel.comic.title, subtitle = viewModel.chapter.title)
+			setToolbar(viewModel.comic.title, viewModel.chapter.title)
 			autoScrollLayout.tvScrollSpeed.text = (scrollSpeed.value / scrollStep).toString()
 			rvImageChapter.initRecyclerView {
 				return@initRecyclerView listImageChapterAdapter
@@ -225,6 +223,10 @@ class ComicReaderFragment :
 					}
 				},
 			)
+
+			stateView.addOnClickListener {
+				bottomSheet.show()
+			}
 
 			autoScrollLayout.apply {
 				cvExpand.layoutTransition.apply {
@@ -286,7 +288,7 @@ class ComicReaderFragment :
 					requireContext(),
 					object : SwipeRightDetector.OnSwipeRightListener {
 						override fun onSwipeRight() {
-							drawer.open()
+							onDrawerClickListener()
 						}
 					},
 				)
@@ -369,8 +371,10 @@ class ComicReaderFragment :
 
 	private fun onLoading() {
 		binding.apply {
-			stateView.setState(StateView.LOADING)
 			rvImageChapter.layoutManager?.scrollToPosition(0)
+			appBar.setExpanded(true)
+			stateView.setState(StateView.LOADING)
+			stateView.showToolbar()
 		}
 	}
 
@@ -395,11 +399,13 @@ class ComicReaderFragment :
 	}
 
 	override fun onBeforeClickListener(chapter: Chapter) {
+		setToolbar(viewModel.comic.title, chapter.title)
 		viewModel.setCurrentChapter(chapter)
 		viewModel.getChapterDetail()
 	}
 
 	override fun onNextClickListener(chapter: Chapter) {
+		setToolbar(viewModel.comic.title, chapter.title)
 		viewModel.setCurrentChapter(chapter)
 		viewModel.getChapterDetail()
 	}
@@ -436,6 +442,14 @@ class ComicReaderFragment :
 		isAutoScrollEnable.value = false
 		if (this::autoScrollRunnable.isInitialized) {
 			autoScrollHandler.removeCallbacks(autoScrollRunnable)
+		}
+	}
+
+	fun setToolbar(title: String, subtitle: String) {
+		binding.apply {
+			toolbar.title = title
+			toolbar.subtitle = subtitle
+			stateView.setToolbar(title = title, subtitle = subtitle)
 		}
 	}
 

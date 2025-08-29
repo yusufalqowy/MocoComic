@@ -87,7 +87,20 @@ class ComicReaderBottomSheet(
 						viewModel.chapterList.value
 							.reversed()
 							.getOrNull(index - 1)
-					listener.onBeforeClickListener(chapter ?: return@setOnClickListener)
+					chapter?.let {
+						listener.onBeforeClickListener(it)
+						val currentIndex =
+							viewModel.chapterList.value
+								.reversed()
+								.indexOf(it)
+						val value =
+							if (viewModel.chapterList.value.size == 1) {
+								1
+							} else {
+								if (currentIndex >= 0) currentIndex else 0
+							}
+						chapterSlider.value = value.toFloat()
+					}
 					dismiss()
 				}
 			}
@@ -106,7 +119,20 @@ class ComicReaderBottomSheet(
 						viewModel.chapterList.value
 							.reversed()
 							.getOrNull(index + 1)
-					listener.onBeforeClickListener(chapter ?: return@setOnClickListener)
+					chapter?.let {
+						listener.onBeforeClickListener(it)
+						val currentIndex =
+							viewModel.chapterList.value
+								.reversed()
+								.indexOf(it)
+						val value =
+							if (viewModel.chapterList.value.size == 1) {
+								1
+							} else {
+								if (currentIndex >= 0) currentIndex else 0
+							}
+						chapterSlider.value = value.toFloat()
+					}
 					dismiss()
 				}
 			}

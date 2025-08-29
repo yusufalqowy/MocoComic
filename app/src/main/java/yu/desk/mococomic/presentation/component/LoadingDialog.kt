@@ -16,14 +16,16 @@ class LoadingDialog : DialogFragment() {
 
 		fun show(fragmentManager: FragmentManager) {
 			val fragment = fragmentManager.findFragmentByTag(TAG) as LoadingDialog? ?: LoadingDialog()
-			if (fragment.dialog?.isShowing != true) {
+			if (!fragment.isAdded && fragment.dialog?.isShowing != true) {
 				fragment.show(fragmentManager, TAG)
 			}
 		}
 
 		fun hide(fragmentManager: FragmentManager) {
 			val fragment = fragmentManager.findFragmentByTag(TAG) as LoadingDialog?
-			fragment?.dismiss()
+			if (fragment?.isAdded == true && fragment.dialog?.isShowing == true) {
+				fragment.dismiss()
+			}
 		}
 	}
 

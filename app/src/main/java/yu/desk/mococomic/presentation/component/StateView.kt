@@ -19,6 +19,7 @@ class StateView
 		private var contentView: MutableList<View> = mutableListOf()
 		private var onActionClickListener: () -> Unit = {}
 		private var onBackClickListener: () -> Unit = {}
+		private var onClickListener: () -> Unit = {}
 		val loadingView = binding.loadingView
 		val alertView = binding.alertView
 
@@ -41,6 +42,9 @@ class StateView
 
 		private fun initView() {
 			binding.apply {
+				root.setOnClickListener {
+					onClickListener.invoke()
+				}
 				alertView.addOnBackClickListener {
 					onBackClickListener.invoke()
 				}
@@ -140,12 +144,21 @@ class StateView
 
 		fun getState() = state
 
+		fun showToolbar() {
+			binding.alertView.setVisible(true)
+			setAlert(title = "", description = "", actionButtonText = "")
+		}
+
 		fun addOnActionClickListener(onActionClickListener: () -> Unit) {
 			this.onActionClickListener = onActionClickListener
 		}
 
 		fun addOnBackClickListener(onBackClickListener: () -> Unit) {
 			this.onBackClickListener = onBackClickListener
+		}
+
+		fun addOnClickListener(onClickListener: () -> Unit) {
+			this.onClickListener = onClickListener
 		}
 
 		companion object {
