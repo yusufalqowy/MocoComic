@@ -22,6 +22,8 @@ import com.google.android.material.color.DynamicColors
 import com.google.android.material.color.MaterialColors
 import com.google.firebase.FirebaseApp
 import dagger.hilt.android.HiltAndroidApp
+import yu.desk.mococomic.presentation.crash.CrashViewActivity
+import yu.desk.mococomic.presentation.crash.GlobalExceptionHandler
 import yu.desk.mococomic.utils.getModeNight
 
 @HiltAndroidApp
@@ -33,6 +35,7 @@ class MyApp :
 		AppCompatDelegate.setDefaultNightMode(getModeNight())
 		super.onCreate()
 		FirebaseApp.initializeApp(this)
+		GlobalExceptionHandler.initialize(applicationContext, CrashViewActivity::class.java)
 	}
 
 	override fun onConfigurationChanged(newConfig: Configuration) {

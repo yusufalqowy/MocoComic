@@ -70,4 +70,8 @@
 	<string name="text_we_appreciate_your_feedback">Kami menghargai umpan balik Anda. Kirimkan saran atau pertanyaan Anda melalui email.</string>
 	<string name="text_find_us_on_discord">Temukan kami di Discord</string>
 	<string name="text_remove_item">Remove Item</string>
+	<string name="text_crash_screen_description">%s mengalami kesalahan tak terduga. Kami menyarankan Anda membagi log kerusakan di saluran dukungan kami di Discord.</string>
+	<string name="text_crash_screen_title">Aduh!</string>
+	<string name="text_crash_screen_restart_application">Mulai ulang aplikasi</string>
+	<string name="text_share_crash_logs">Bagikan log kerusakan</string>
 </resources>
